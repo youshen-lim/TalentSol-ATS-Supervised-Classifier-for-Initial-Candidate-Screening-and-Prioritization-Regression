@@ -1,1 +1,8 @@
-pandas==2.2.2\nnumpy==1.26.4\nscikit-learn==1.6.1\nmatplotlib==3.10.0\nseaborn==0.13.2\njoblib==1.5.1\ngensim==4.3.3\n
+# Python 3.11 or later. Versions below are those of the v3.0.0 run (Python 3.13).
+pandas==2.2.3
+numpy==2.4.6
+scipy==1.16.3
+scikit-learn==1.6.1
+# The run did not record the next two versions.
+joblib>=1.4
+matplotlib>=3.8

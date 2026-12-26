@@ -1,2 +1,7 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Keep these byte for byte, so their SHA-256 values stay valid on every system
+*.ipynb -text
+*.joblib binary
+model/*.json -text
+docs/v1.0/README.md -text
