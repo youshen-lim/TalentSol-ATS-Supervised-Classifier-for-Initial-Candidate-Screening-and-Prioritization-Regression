@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "threshold": 0.5109175015869192,
+  "arm": "reweighted",
+  "method": "reweight",
+  "positive_class": 1,
+  "rule": "predict_proba(X)[:, 1] >= threshold",
+  "model_file": "lr_talentsol_logreg_no_protected_attributes.joblib",
+  "model_sha256": "2dd8e0096628851e95a9d403e47d2f621e1ba67d83d42c84b05dfd969ddb7e3c",
+  "run_id": "20261224T224237Z-a9d00751",
+  "resample_seed": null
+}
