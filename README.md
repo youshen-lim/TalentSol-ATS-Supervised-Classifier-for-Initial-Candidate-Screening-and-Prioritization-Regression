@@ -107,6 +107,7 @@ You can check these figures. Join `row_index` in the run output file `prediction
 | File | What it is |
 |---|---|
 | `TalentSol_Supervised_Classifier_for_Initial_Candidate_Screening_Public.ipynb` | The executed notebook, exactly as it ran on Google Colab |
+| [`docs/v3.0.0/TalentSol_Regression_Candidate_Screening_v3.0.0_executed_notebook.pdf`](docs/v3.0.0/TalentSol_Regression_Candidate_Screening_v3.0.0_executed_notebook.pdf) | A Portable Document Format (PDF) copy of the executed notebook for easy reading. It shows all code and output from run `20261224T224237Z-a9d00751`. The notebook file remains the official record |
 | `model/lr_talentsol_logreg_no_protected_attributes.joblib` | The saved pipeline (reweighted). The file name refers to its scoring inputs |
 | `model/lr_decision_threshold.json` | The threshold, with the SHA-256 value of the model it belongs to |
 | `model/lr_model_card.json` | The full record of settings, evidence, results and limits |
@@ -148,11 +149,12 @@ Open the notebook in Google Colab. It does not need a graphics processing unit (
 
 A production system would also need an independent bias audit, validation on its own applicants, legal review and monitoring. A person would need to review every recommendation. Applicants would need a way to ask for a human review.
 
-### Notes on the notebook's wording
+### Notes on the notebook
 
 I published the notebook exactly as it ran and did not edit its text afterwards. Please read these notes with it:
 
 - The notebook and the model card call the dataset and its labels "synthetic". Kaggle's description is "synthetic and publicly available job application data".
+- GitHub's preview shows the notebook's first table as raw text. It also hides 53 lines of code in Section 5. The notebook file itself is complete. The [PDF copy](docs/v3.0.0/TalentSol_Regression_Candidate_Screening_v3.0.0_executed_notebook.pdf) and Google Colab show the hidden code.
 - The notebook's legal notes are dated and are not legal advice. Check the current status before relying on them.
 
 ## License
