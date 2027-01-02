@@ -160,27 +160,27 @@ Unless a caption says otherwise, these charts come straight from the notebook ru
 
 ![Confusion matrices of the three models on the test rows](docs/v3.0.0/figures/arms_test_confusion_matrices.png)
 
-**Correct and wrong decisions.** Each row of a grid is the real label, and each column is the decision. The saved (reweighted) model finds 724 of 974 "Best Match" applicants and misses 250. It also selects 721 of 1,027 applicants who are not a "Best Match".
+**Confusion matrices.** Each row of a matrix is the real label, and each column is the decision. The saved (reweighted) model finds 724 of 974 "Best Match" applicants and misses 250. It also selects 721 of 1,027 applicants who are not a "Best Match".
 
 <img src="docs/v3.0.0/figures/arms_test_pr_curves.png" alt="Precision-recall curves of the three models on the test rows" width="600">
 
-**Precision against recall.** The dotted line is the precision of random picking (0.487). All three curves stay close to it. The dashed line marks the 70% recall target, and the dots mark the cut-offs in use.
+**Precision-recall curves.** The dotted line is the precision of random picking (0.487). All three curves stay close to it. The dashed line marks the 70% recall target, and the dots mark the cut-offs in use.
 
 <img src="docs/v3.0.0/figures/arms_test_roc_curves.png" alt="Receiver operating characteristic curves of the three models on the test rows" width="600">
 
-**True positives against false positives.** The dotted diagonal is chance. All three curves stay close to it, which matches the ROC AUC values of 0.540, 0.528 and 0.530.
+**Receiver operating characteristic (ROC) curves.** These plot the true positive rate against the false positive rate. The dotted diagonal is chance. All three curves stay close to it, which matches the ROC AUC values of 0.540, 0.528 and 0.530.
 
 <img src="docs/v3.0.0/figures/selection_rate_by_ethnicity_saved_model.png" alt="Selection rate by Ethnicity for the saved model, with 95% intervals, and for the baseline" width="700">
 
-**The saved model, by Ethnicity.** The saved model selects between 64.8% (French) and 80.6% (English) of a group. The lowest rate divided by the highest is 0.804. The groups are small, so the intervals are wide. Each interval covers one group only, so do not use overlap to judge differences. See [Fairness](#fairness) for the test across all groups (p-value 0.706, against an adjusted cut-off of 0.00625). I drew this chart from the run's output files with [`docs/v3.0.0/ethnicity_chart.py`](docs/v3.0.0/ethnicity_chart.py), because the notebook does not draw one for the saved model.
+**Selection rate by Ethnicity: saved model and baseline.** The saved model selects between 64.8% (French) and 80.6% (English) of a group. The lowest rate divided by the highest is 0.804. The groups are small, so the intervals are wide. Each interval covers one group only, so do not use overlap to judge differences. See [Fairness](#fairness) for the test across all groups (p-value 0.706, against an adjusted cut-off of 0.00625). I drew this chart from the run's output files with [`docs/v3.0.0/ethnicity_chart.py`](docs/v3.0.0/ethnicity_chart.py), because the notebook does not draw one for the saved model.
 
 ![Selection rate by Ethnicity for the baseline and for the comparison model that uses Ethnicity](docs/v3.0.0/figures/selection_rate_by_ethnicity.png)
 
-**The notebook's own chart, which does not show the saved model.** The orange bars, labelled "without protected attributes", are the **baseline**. The blue bars, labelled "with Ethnicity", are the comparison model that I never save. The bars are equal because that model gave Ethnicity no weight.
+**Selection rate by Ethnicity: baseline and comparison model.** This is the notebook's own chart. It does not show the saved model. The orange bars, labelled "without protected attributes", are the **baseline**. The blue bars, labelled "with Ethnicity", are the comparison model that I never save. The bars are equal because that model gave Ethnicity no weight.
 
 ![Confusion matrix and precision-recall curve of the baseline on the test rows](docs/v3.0.0/figures/test_confusion_matrix_and_pr_curve.png)
 
-**The baseline on its own.** This is the same information as the baseline parts of the charts above.
+**Confusion matrix and precision-recall curve of the baseline.** This is the same information as the baseline parts of the charts above.
 
 ### Why the numbers dropped
 
