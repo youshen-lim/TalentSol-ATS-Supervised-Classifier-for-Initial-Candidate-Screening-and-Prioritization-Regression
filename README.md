@@ -53,6 +53,72 @@ I use recall to set the cut-off, not to pick the settings, because selecting eve
 6. **Threshold.** The cut-off is the highest score that reaches 70% recall on out-of-fold training predictions.
 7. **Test once.** The test rows confirm the choice. They never change it.
 
+## Modeling and Evaluation
+
+### Models in v3.0.0
+
+All three models use TF-IDF text features and logistic regression. They differ in how they balance Gender against the label during training.
+
+| Model | Balancing | Chosen settings | Role |
+|---|---|---|---|
+| Baseline | None. The labels are already close to even | `C` = 0.03, L1 penalty, sequences of 1 to 3 words | Reference for comparison |
+| **Reweighted** | Gender against the label, by row weights | `C` = 0.01, L1 penalty, single words | **The saved model** |
+| Resampled | Gender against the label, by repeating and dropping rows | `C` = 0.01, L1 penalty, sequences of 1 or 2 words | Challenger to the default |
+
+`C` controls the regularization strength. A smaller value means a stronger penalty. I also train one model with Ethnicity added back, only to measure its effect. I never save it.
+
+### Models compared in v1
+
+v1 trained and compared six models. v3.0.0 does not retrain them. I list them here as a record of the earlier comparison. Every one used logistic regression with one-hot encoded Job Roles and Ethnicity, plus these text features:
+
+| # | v1 model | Text features | Chosen settings |
+|---|---|---|---|
+| 1 | Tuned TF-IDF | TF-IDF on single words | `C` = 10, L1 |
+| 2 | Tuned Word2Vec | Word2Vec, which learns a list of 100 numbers for each word. v1 averaged them over each text | `C` = 0.1, L1 |
+| 3 | **Optimized TF-IDF (v1's saved model)** | TF-IDF on sequences of 1 or 2 words | `C` = 10, L1 |
+| 4 | Hybrid | TF-IDF on single words, plus Word2Vec | `C` = 100, L2 |
+| 5 | Optimized Hybrid | The TF-IDF features of model 3, plus Word2Vec | `C` = 100, L2 |
+| 6 | Weighted Hybrid | None of its own. It averages the scores of models 1 and 3 equally | The settings of models 1 and 3 |
+
+**What each part means:**
+
+- **TF-IDF** gives a word more weight when it is frequent in one text but rare across all texts. It can also score short word sequences, such as "project manager".
+- **Word2Vec** learns number lists that are similar for words used in similar ways ([Mikolov and others, 2013](https://arxiv.org/abs/1301.3781)).
+- **Hybrid** models join the TF-IDF and Word2Vec columns side by side and train one model on both.
+- The **Weighted Hybrid** trains two models separately, then averages their scores.
+- **Logistic regression** multiplies each input by a learned weight, adds the results, and turns the total into a score between 0 and 1.
+
+v1 reported these scores, with each cut-off set to reach about 70% recall:
+
+| # | v1 model | Precision | F1 score | ROC AUC | Rows scored | Cross-validation ROC AUC |
+|---|---|---|---|---|---|---|
+| 1 | Tuned TF-IDF | 0.621 | 0.658 | 0.687 | Training rows | 0.58 |
+| 2 | Tuned Word2Vec | 0.555 | 0.619 | 0.604 | Training rows | 0.56 |
+| 3 | **Optimized TF-IDF** | 0.663 | 0.681 | 0.735 | Training rows | 0.60 |
+| 4 | Hybrid | 0.629 | 0.662 | 0.700 | Training rows | 0.59 |
+| 5 | Optimized Hybrid | 0.667 | 0.683 | 0.745 | Training rows | 0.60 |
+| 6 | Weighted Hybrid | 0.553 | 0.618 | 0.594 | Out-of-fold rows | Same as the ROC AUC column |
+
+**Do not compare these scores with the v3.0.0 results, and do not use them to rank the six models.**
+
+- Every v1 model used Ethnicity as an input.
+- v1 scored models 1 to 5 on the rows it used to fit them, which makes those scores too high.
+- The cross-validation scores are fairer, and they are all between 0.56 and 0.60. They are still likely too high, because copies of a row fell in both the training and validation folds.
+- I kept TF-IDF because it was v1's saved approach and is simpler than the hybrids, not because these tables prove it is best.
+
+### How I evaluated the models
+
+| | v1 | v3.0.0 |
+|---|---|---|
+| Rows for the main scores | The training rows for five models, and out-of-fold rows for the Weighted Hybrid | 2,001 held-out test rows |
+| Cross-validation | 5 folds, stratified by label, after oversampling | 5 folds, stratified by label, with rows that share identical model inputs kept together |
+| Tuning | Grid search by ROC AUC | Grid search by average precision |
+| Cut-off | 70% recall, from precision-recall curves on the rows in the first line of this table | 70% recall, from out-of-fold training scores |
+| Measures | Accuracy, precision, recall, F1 score and ROC AUC | The same, plus average precision, specificity, selection rate, balanced accuracy and two calibration measures |
+| Uncertainty | Spread across folds only | 95% intervals, and significance tests adjusted for multiple comparisons |
+| Fairness | Not tested | Selection rates and true positive rates by group |
+| Charts of model results | Confusion matrices and precision-recall curves | The same, plus receiver operating characteristic curves and selection rates by Ethnicity |
+
 ## Results
 
 The test split has 2,001 rows, and 48.7% of them are "Best Match". Each model uses its own threshold.
